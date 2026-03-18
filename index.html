@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saif Kazi — ESG & Sustainable Finance</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--g900:#071a0e;--g800:#0d2e18;--g700:#134023;--g600:#1a5c32;--g500:#237a42;--g400:#2e9e56;--g300:#5dbc7e;--g100:#d4eddc;--g50:#f0f9f3;--gold:#c9a84c;--wh:#fff;--s50:#f8f9f8;--s100:#eef0ee;--s200:#d8ddd8;--s400:#8a9a8e;--tx:#0d1f12;--txm:#3a5444;--txmu:#6b8c76;--bdr:#d0ddd4;}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{font-family:'Outfit',sans-serif;background:var(--wh);color:var(--tx);font-size:15px;line-height:1.7;overflow-x:hidden;}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;height:60px;background:rgba(255,255,255,0.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--bdr);display:flex;align-items:center;padding:0 1.5rem;gap:1rem;overflow-x:auto;}
+.nl{font-family:'Playfair Display',serif;font-size:17px;color:var(--g800);cursor:pointer;white-space:nowrap;margin-right:auto;flex-shrink:0;}.nl span{font-style:italic;color:var(--g500);}
+.ni{font-size:12px;font-weight:500;color:var(--txmu);cursor:pointer;padding:4px 0;border-bottom:2px solid transparent;transition:all 0.2s;white-space:nowrap;flex-shrink:0;}.ni:hover,.ni.active{color:var(--g600);border-color:var(--g500);}
+.ni.now{color:var(--g500);font-weight:600;}
+.nc{font-size:12px;font-weight:500;background:var(--g800);color:white;padding:7px 16px;border-radius:3px;cursor:pointer;white-space:nowrap;flex-shrink:0;}
+.nc:hover{background:var(--g700);}
+.page{display:none;}.page.active{display:block;}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:stretch;padding-top:60px;}
+.hl{padding:4rem 3rem 4rem 5rem;position:relative;display:flex;flex-direction:column;justify-content:center;}
+.hl::before{content:'';position:absolute;left:0;top:15%;bottom:15%;width:3px;background:var(--g400);}
+.he{font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--g500);margin-bottom:1.25rem;}
+.hn{font-family:'Playfair Display',serif;font-size:clamp(2.6rem,4vw,3.8rem);line-height:1.1;color:var(--g900);margin-bottom:0.4rem;}
+.hn em{font-style:italic;color:var(--g500);}
+.ht{font-size:1rem;font-weight:300;color:var(--txm);margin-bottom:1.75rem;}
+.hd{font-size:14px;color:var(--txmu);line-height:1.9;max-width:460px;margin-bottom:2rem;}
+.hac{display:flex;gap:12px;flex-wrap:wrap;}
+.bp{display:inline-flex;align-items:center;background:var(--g800);color:white;padding:11px 24px;border-radius:3px;font-size:13px;font-weight:500;cursor:pointer;border:none;font-family:'Outfit',sans-serif;}
+.bp:hover{background:var(--g700);}
+.bo{display:inline-flex;align-items:center;border:1px solid var(--bdr);color:var(--txm);padding:11px 24px;border-radius:3px;font-size:13px;font-weight:500;cursor:pointer;background:none;font-family:'Outfit',sans-serif;}
+.bo:hover{border-color:var(--g500);color:var(--g600);}
+
+/* HERO RIGHT — STATS + SIM PREVIEW */
+.hr{background:var(--g900);display:flex;flex-direction:column;justify-content:center;padding:4rem 3rem;gap:0;}
+.sl{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:1.5rem;}
+.statsrow{display:grid;grid-template-columns:1fr 1fr;gap:0;}
+.sb{padding:0.9rem 1rem;border-bottom:1px solid rgba(255,255,255,0.07);border-right:1px solid rgba(255,255,255,0.07);}
+.sb:nth-child(2n){border-right:none;}
+.sb:nth-last-child(-n+2){border-bottom:none;}
+.sn{font-family:'Playfair Display',serif;font-size:2rem;color:white;line-height:1;margin-bottom:0.15rem;}
+.sn sub{font-size:0.75rem;color:var(--g300);font-family:'Outfit',sans-serif;vertical-align:baseline;margin-left:3px;}
+.sd{font-size:11px;color:rgba(255,255,255,0.4);line-height:1.4;}
+.ai-b{display:flex;align-items:flex-start;gap:8px;padding:0.8rem 1rem;background:rgba(45,158,86,0.1);border:1px solid rgba(93,188,126,0.2);border-radius:3px;margin-top:1.25rem;}
+.ai-dot{width:7px;height:7px;border-radius:50%;background:var(--g300);margin-top:4px;flex-shrink:0;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
+.ai-t{font-size:11px;color:rgba(255,255,255,0.55);line-height:1.6;}
+
+/* SIM PREVIEW ON HOME */
+.sim-preview{margin-top:1.5rem;border-top:1px solid rgba(255,255,255,0.1);padding-top:1.25rem;}
+.sp-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:0.75rem;display:flex;align-items:center;gap:8px;}
+.sp-dot{width:6px;height:6px;border-radius:50%;background:var(--g300);animation:pulse 2s infinite;}
+.sp-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.sp-cat{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:3px;padding:0.5rem 0.65rem;cursor:pointer;transition:all 0.15s;}
+.sp-cat:hover{background:rgba(45,158,86,0.15);border-color:rgba(93,188,126,0.3);}
+.sp-icon{font-size:12px;margin-bottom:2px;}
+.sp-name{font-size:11px;color:rgba(255,255,255,0.7);font-weight:500;line-height:1.3;}
+.sp-type{font-size:10px;color:rgba(255,255,255,0.3);}
+.sp-cta{display:flex;align-items:center;justify-content:space-between;margin-top:0.75rem;padding-top:0.75rem;border-top:1px solid rgba(255,255,255,0.08);}
+.sp-cta-text{font-size:11px;color:rgba(255,255,255,0.4);}
+.sp-cta-btn{font-size:11px;color:var(--g300);cursor:pointer;font-weight:500;}
+.sp-cta-btn:hover{color:white;}
+
+/* CURRENT WORK BAND */
+.cw{background:var(--g50);border-top:3px solid var(--g500);padding:2rem 5rem;}
+.cwi{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:center;}
+.cwpill{display:inline-flex;align-items:center;gap:8px;background:var(--g800);color:white;padding:4px 12px;border-radius:2px;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:0.5rem;}
+.cwdot{width:6px;height:6px;border-radius:50%;background:var(--g300);animation:pulse 2s infinite;}
+.cwtitle{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--g900);margin-bottom:0.25rem;}
+.cwtitle em{font-style:italic;color:var(--g500);}
+.cwsub{font-size:13px;color:var(--txmu);}
+.cwbtn{display:inline-flex;align-items:center;gap:6px;background:var(--g800);color:white;padding:8px 18px;border-radius:3px;font-size:13px;font-weight:500;cursor:pointer;border:none;font-family:'Outfit',sans-serif;margin-top:0.75rem;}
+.cwbtn:hover{background:var(--g700);}
+.cwstats{display:flex;gap:1.75rem;flex-wrap:wrap;}
+.cwnum{font-family:'Playfair Display',serif;font-size:1.7rem;color:var(--g700);display:block;}
+.cwlbl{font-size:11px;color:var(--txmu);}
+
+/* PROJECTS */
+.ps{padding:4rem 5rem;background:var(--wh);}
+.si{max-width:1100px;margin:0 auto;}
+.se{font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--g500);margin-bottom:0.4rem;}
+.st{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,3vw,2rem);color:var(--g900);margin-bottom:0.4rem;}
+.st em{font-style:italic;color:var(--g500);}
+.sdd{font-size:14px;color:var(--txmu);max-width:520px;line-height:1.8;margin-bottom:2rem;}
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem;}
+.pc{background:var(--wh);border:1px solid var(--bdr);border-radius:4px;padding:1.6rem;cursor:pointer;transition:all 0.2s;position:relative;overflow:hidden;}
+.pc::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--g500);transform:scaleX(0);transform-origin:left;transition:transform 0.25s;}
+.pc:hover{border-color:var(--g300);transform:translateY(-2px);box-shadow:0 6px 24px rgba(7,26,14,0.08);}
+.pc:hover::after{transform:scaleX(1);}
+.cn{font-family:'Playfair Display',serif;font-size:2.8rem;color:var(--g100);line-height:1;margin-bottom:0.65rem;font-style:italic;}
+.ctags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:0.65rem;}
+.ct{font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;padding:2px 9px;border-radius:2px;}
+.teu{background:#e8f0fe;color:#1a5bb8;}.tcl{background:var(--g100);color:var(--g600);}.tgo{background:#ede7f6;color:#5c2e9e;}.tbi{background:#e0f2f1;color:#00695c;}.tbd{background:#fce4ec;color:#880e4f;}
+.cti{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--g900);margin-bottom:0.4rem;line-height:1.3;}
+.cde{font-size:12.5px;color:var(--txmu);line-height:1.7;margin-bottom:1.1rem;}
+.cme{display:flex;gap:1.25rem;padding-top:0.85rem;border-top:1px solid var(--s100);}
+.cmn{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--g700);}
+.cml{font-size:11px;color:var(--txmu);}
+.ca{position:absolute;right:1.25rem;bottom:1.25rem;font-size:16px;color:var(--g300);transition:transform 0.2s;}
+.pc:hover .ca{transform:translate(2px,-2px);}
+
+/* FW STRIP */
+.fws{background:var(--g900);padding:2rem 5rem;display:flex;gap:1.75rem;flex-wrap:wrap;align-items:center;}
+.fwl{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.3);min-width:110px;}
+.fwp{display:flex;gap:7px;flex-wrap:wrap;}
+.fp{font-size:11px;font-weight:500;padding:4px 12px;border-radius:2px;border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.65);}
+
+/* CONTACT */
+.csc{padding:3rem 5rem;background:var(--wh);display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:center;border-top:1px solid var(--bdr);}
+.cct{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--g900);margin-bottom:0.3rem;}
+.ccs{font-size:14px;color:var(--txmu);}
+.ccl{display:flex;gap:10px;}
+.cl{font-size:13px;font-weight:500;padding:9px 18px;border-radius:3px;cursor:pointer;}
+.clp{background:var(--g800);color:white;}.clp:hover{background:var(--g700);}
+.cls{border:1px solid var(--bdr);color:var(--txm);}.cls:hover{border-color:var(--g500);}
+
+/* PROJECT PAGES */
+.pp{padding-top:60px;}
+.ph{background:var(--g900);padding:3rem 5rem 2.5rem;}
+.bk{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:rgba(255,255,255,0.5);cursor:pointer;margin-bottom:1.5rem;}
+.bk:hover{color:white;}
+.cwbadge{display:inline-flex;align-items:center;gap:10px;background:rgba(45,158,86,0.15);border:1px solid rgba(93,188,126,0.3);border-radius:3px;padding:7px 13px;margin-bottom:1rem;}
+.cwbdot{width:7px;height:7px;border-radius:50%;background:var(--g300);animation:pulse 2s infinite;}
+.cwbt{font-size:12px;color:rgba(255,255,255,0.75);font-weight:500;}
+.phtags{display:flex;gap:7px;margin-bottom:0.85rem;flex-wrap:wrap;}
+.badge{display:inline-block;font-size:10px;font-weight:600;padding:3px 9px;border-radius:2px;letter-spacing:0.5px;}
+.bgr{background:rgba(45,158,86,0.25);color:var(--g300);}
+.bbl{background:rgba(26,91,184,0.3);color:#90caf9;}
+.bpu{background:rgba(124,77,170,0.3);color:#ce93d8;}
+.bte{background:rgba(0,137,123,0.3);color:#80cbc4;}
+.bpk{background:rgba(136,14,79,0.3);color:#f48fb1;}
+.bam{background:rgba(201,168,76,0.25);color:#e8c46a;}
+.phtitle{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.6rem);color:white;line-height:1.15;max-width:720px;margin-bottom:0.85rem;}
+.phtitle em{font-style:italic;color:var(--g300);}
+.phdesc{font-size:14px;color:rgba(255,255,255,0.58);max-width:620px;line-height:1.8;margin-bottom:1.75rem;}
+.psr{display:flex;gap:2.5rem;flex-wrap:wrap;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,0.1);}
+.psn{font-family:'Playfair Display',serif;font-size:1.8rem;color:white;display:block;}
+.psl{font-size:11px;color:rgba(255,255,255,0.38);}
+.pb{padding:3rem 5rem;max-width:1200px;}
+.psec{margin-bottom:3rem;}
+.pse{font-size:10px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--g500);margin-bottom:0.45rem;}
+.pst{font-family:'Playfair Display',serif;font-size:1.35rem;color:var(--g900);margin-bottom:0.8rem;}
+.psd{font-size:14px;color:var(--txm);line-height:1.9;max-width:700px;}
+
+/* ROLE PILLARS */
+.rp{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0.9rem;margin-top:1rem;}
+.rpi{background:var(--g50);border:1px solid var(--g100);border-radius:4px;padding:1.1rem;}
+.rpii{font-size:17px;margin-bottom:0.35rem;}
+.rpit{font-size:13px;font-weight:600;color:var(--g800);margin-bottom:0.15rem;}
+.rpid{font-size:11.5px;color:var(--txmu);line-height:1.6;}
+
+/* BAR CHART */
+.bc{margin-top:1rem;display:flex;flex-direction:column;gap:9px;}
+.brh{display:flex;justify-content:space-between;margin-bottom:4px;}
+.brn{font-size:13px;color:var(--tx);}
+.brc{font-size:12px;color:var(--txmu);}
+.brt{height:5px;background:var(--s100);border-radius:100px;overflow:hidden;}
+.brf{height:100%;border-radius:100px;background:var(--g500);}
+.brf.go{background:var(--gold);}.brf.te{background:#00897b;}.brf.pu{background:#7c4daa;}.brf.bl{background:#1976d2;}
+
+/* SDG */
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:7px;margin-top:1rem;}
+.si2{background:var(--s50);border:1px solid var(--bdr);border-radius:3px;padding:0.65rem;text-align:center;}
+.sinum{font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--g600);display:block;font-style:italic;}
+.sinm{font-size:11px;color:var(--txmu);line-height:1.4;margin-top:2px;}
+
+/* METHODS */
+.mg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.1rem;margin-top:1rem;}
+.mc{border:1px solid var(--bdr);border-radius:4px;padding:1.3rem;position:relative;}
+.ms{position:absolute;top:0.9rem;right:0.9rem;font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--s100);font-style:italic;line-height:1;}
+.mct{font-size:14px;font-weight:600;color:var(--g800);margin-bottom:0.35rem;}
+.mcd{font-size:12px;color:var(--txmu);line-height:1.7;}
+
+/* GOV ACCORDION */
+.ga{margin-top:1rem;display:flex;flex-direction:column;gap:7px;}
+.gi{border:1px solid var(--bdr);border-radius:4px;overflow:hidden;}
+.gih{padding:0.85rem 1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:space-between;background:white;}
+.gih:hover{background:var(--g50);}
+.gihl{display:flex;align-items:center;gap:10px;}
+.git{font-size:14px;font-weight:600;color:var(--g900);}
+.gic{font-size:11px;color:var(--txmu);}
+.giv{font-size:12px;color:var(--txmu);transition:transform 0.2s;}
+.gi.open .giv{transform:rotate(90deg);}
+.gib{display:none;padding:0 1.1rem 0.9rem;background:var(--s50);}
+.gi.open .gib{display:block;}
+.kl{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:5px;padding-top:0.75rem;}
+.ki{font-size:12px;color:var(--txm);display:flex;align-items:center;gap:5px;}
+.ki::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--g400);flex-shrink:0;}
+
+/* PAI EXPLORER */
+.ew{border:1px solid var(--bdr);border-radius:4px;overflow:hidden;margin-top:1rem;}
+.eh{background:var(--g900);padding:0.9rem 1.4rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;}
+.eht{font-size:13px;font-weight:500;color:white;}
+.fr{display:flex;gap:5px;flex-wrap:wrap;}
+.fb{font-size:11px;padding:3px 11px;border-radius:2px;border:1px solid rgba(255,255,255,0.2);background:transparent;color:rgba(255,255,255,0.55);cursor:pointer;font-family:'Outfit',sans-serif;}
+.fb.on,.fb:hover{background:var(--g500);border-color:var(--g500);color:white;}
+.it{width:100%;border-collapse:collapse;font-size:12px;}
+.it th{text-align:left;padding:8px 13px;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--txmu);background:var(--s50);border-bottom:1px solid var(--bdr);}
+.it td{padding:7px 13px;border-bottom:1px solid var(--s100);vertical-align:middle;}
+.it tr:last-child td{border-bottom:none;}
+.it tr:hover td{background:var(--g50);}
+.bsm{background:var(--g800);color:white;font-size:10px;font-weight:600;padding:2px 7px;border-radius:2px;}
+.bsg{background:var(--g100);color:var(--g700);font-size:10px;font-weight:600;padding:2px 7px;border-radius:2px;}
+.bsa{background:#fff3e0;color:#b06000;font-size:10px;font-weight:600;padding:2px 7px;border-radius:2px;}
+.bsad{border:1px solid var(--bdr);color:var(--txmu);background:white;font-size:10px;font-weight:600;padding:2px 7px;border-radius:2px;}
+
+/* SIM TAXONOMY */
+.simt{margin-top:1rem;}
+.simp{margin-bottom:1.5rem;}
+.simph{display:flex;align-items:center;gap:10px;margin-bottom:0.75rem;padding-bottom:0.45rem;border-bottom:2px solid var(--g100);}
+.simtag{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:3px 9px;border-radius:2px;}
+.simenv{background:var(--g100);color:var(--g700);}.simsoc{background:#fff3e0;color:#b06000;}
+.simphl{font-size:14px;font-weight:600;color:var(--g900);}
+.simcg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0.9rem;}
+.simcat{background:var(--wh);border:1px solid var(--bdr);border-radius:4px;padding:1rem;transition:border-color 0.2s;}
+.simcat:hover{border-color:var(--g400);}
+.simctt{font-size:13px;font-weight:600;color:var(--g800);margin-bottom:0.4rem;}
+.simsubs{display:flex;flex-direction:column;gap:3px;}
+.simsub{font-size:11px;color:var(--txmu);display:flex;align-items:flex-start;gap:4px;}
+.simsub::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--g400);flex-shrink:0;margin-top:5px;}
+
+/* BISR SCREENS */
+.bisr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.1rem;margin-top:1rem;}
+.bisr-card{border:1px solid var(--bdr);border-radius:4px;overflow:hidden;transition:border-color 0.2s;}
+.bisr-card:hover{border-color:var(--g400);}
+.bisr-card.sme{border-color:var(--g400);background:var(--g50);}
+.bisr-head{padding:0.9rem 1.1rem;display:flex;align-items:center;justify-content:space-between;cursor:pointer;}
+.bisr-card:not(.sme) .bisr-head{background:white;}
+.bisr-card.sme .bisr-head{background:var(--g50);}
+.bisr-head:hover{background:var(--g50);}
+.bisr-hl{display:flex;align-items:center;gap:10px;}
+.bisr-icon{font-size:16px;}
+.bisr-title{font-size:14px;font-weight:600;color:var(--g900);}
+.bisr-sme-badge{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;background:var(--g500);color:white;padding:2px 8px;border-radius:2px;}
+.bisr-chevron{font-size:11px;color:var(--txmu);transition:transform 0.2s;}
+.bisr-card.open .bisr-chevron{transform:rotate(90deg);}
+.bisr-body{display:none;padding:0 1.1rem 1rem;background:rgba(255,255,255,0.6);}
+.bisr-card.open .bisr-body{display:block;}
+.bisr-card.sme .bisr-body{background:rgba(240,249,243,0.8);}
+.bisr-desc{font-size:12.5px;color:var(--txm);line-height:1.7;margin-top:0.6rem;margin-bottom:0.6rem;}
+.bisr-items{display:flex;flex-direction:column;gap:4px;}
+.bisr-item{font-size:11.5px;color:var(--txmu);display:flex;align-items:flex-start;gap:5px;}
+.bisr-item::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--g400);flex-shrink:0;margin-top:5px;}
+.bisr-item.excl::before{background:#d97706;}
+.bisr-excl-label{font-size:10px;font-weight:600;color:#d97706;margin-top:0.5rem;margin-bottom:0.25rem;}
+.sme-note{font-size:11px;color:var(--g600);font-weight:500;background:var(--g100);padding:5px 10px;border-radius:3px;margin-bottom:0.6rem;display:inline-block;}
+
+@media(max-width:900px){.hero{grid-template-columns:1fr;}.hr{padding:3rem 2rem;}.hl{padding:3rem 1.5rem;}.hl::before{display:none;}.ps,.pb,.ph,.fws,.csc,.cw{padding-left:1.5rem;padding-right:1.5rem;}.csc{grid-template-columns:1fr;}.cwi{grid-template-columns:1fr;}.statsrow{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nl" onclick="gp('home')">Saif <span>Kazi</span></div>
+  <div class="ni now" onclick="gp('sim')">● What I Do Now</div>
+  <div class="ni" onclick="gp('home')">Home</div>
+  <div class="ni" onclick="gj(0)">SFDR PAI</div>
+  <div class="ni" onclick="gj(1)">Green Bonds</div>
+  <div class="ni" onclick="gj(2)">Governance</div>
+  <div class="ni" onclick="gj(3)">Climate</div>
+  <div class="ni" onclick="gj(4)">Biodiversity</div>
+  <div class="nc" onclick="location='mailto:saifkazi555@gmail.com'">Get in Touch</div>
+</nav>
+
+<!-- ══ HOME ══ -->
+<div id="page-home" class="page active">
+<section class="hero">
+  <div class="hl">
+    <div class="he">ESG & Sustainable Finance Professional</div>
+    <h1 class="hn">Saif<br><em>Kazi</em></h1>
+    <div class="ht">7 Years · Regulatory Frameworks · Investment Research · AI-First</div>
+    <p class="hd">I design, operationalise, and deliver ESG indicator frameworks, regulatory research methodologies, and sustainable finance data architectures — translating complex regulation into investment-grade intelligence for global financial institutions.</p>
+    <div class="hac">
+      <button class="bp" onclick="gp('sim')">What I Do Now</button>
+      <button class="bo" onclick="location='mailto:saifkazi555@gmail.com'">saifkazi555@gmail.com</button>
+    </div>
+  </div>
+  <div class="hr">
+    <div class="sl">Career at a glance</div>
+    <div class="statsrow">
+      <div class="sb"><div class="sn">7<sub>yrs</sub></div><div class="sd">ESG & Sustainable Finance expertise</div></div>
+      <div class="sb"><div class="sn">500+<sub>kpis</sub></div><div class="sd">Indicators designed across 5 frameworks</div></div>
+      <div class="sb"><div class="sn">13<sub>fwks</sub></div><div class="sd">GRI, SASB, TCFD, SFDR, CSRD, TNFD, ICMA, BRSR, CDP & more</div></div>
+      <div class="sb"><div class="sn">17<sub>SDGs</sub></div><div class="sd">Bond impact metrics mapped across all UN SDGs</div></div>
+    </div>
+    <div class="ai-b"><div class="ai-dot"></div><div class="ai-t">AI-First Researcher — GPT, Claude & Cursor for ESG data extraction, regulatory interpretation & automation. Built internal AI tool at MSCI: 0.4 FTE efficiency gain.</div></div>
+
+    <!-- SIM PREVIEW -->
+    <div class="sim-preview">
+      <div class="sp-label"><div class="sp-dot"></div>Current Work — SIM Content Lead</div>
+      <div class="sp-grid" id="simPreviewGrid"></div>
+      <div class="sp-cta">
+        <span class="sp-cta-text">13 categories · 6 Environmental · 7 Social</span>
+        <span class="sp-cta-btn" onclick="gp('sim')">Explore full framework →</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CURRENT WORK BAND -->
+<div class="cw">
+  <div class="cwi">
+    <div>
+      <div class="cwpill"><div class="cwdot"></div>Current Role</div>
+      <div class="cwtitle">Sustainable Impact <em>Metrics</em> + BISR — End-to-End Content Lead</div>
+      <div class="cwsub">Revenue screening & business involvement classification for MSCI ACWI, ACWI IMI & global sustainable indices</div>
+      <button class="cwbtn" onclick="gp('sim')">Explore SIM & BISR →</button>
+    </div>
+    <div class="cwstats">
+      <div><span class="cwnum">13</span><div class="cwlbl">SIM Categories</div></div>
+      <div><span class="cwnum">40+</span><div class="cwlbl">BISR Screens</div></div>
+      <div><span class="cwnum">ACWI</span><div class="cwlbl">Index Coverage</div></div>
+      <div><span class="cwnum">4</span><div class="cwlbl">BISR SME Areas</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<section class="ps">
+  <div class="si">
+    <div class="se">Past Framework Projects</div>
+    <h2 class="st">Five <em>Deep-Dive Projects</em></h2>
+    <p class="sdd">Full lifecycle ownership — kick-off, methodology, SOP, delivery and client handling — for global asset managers, investment banks, insurance firms and pension funds.</p>
+    <div class="pg">
+      <div class="pc" onclick="gj(0)"><div class="cn">01</div><div class="ctags"><span class="ct teu">SFDR</span><span class="ct teu">PAI</span></div><div class="cti">SFDR Principal Adverse Impact Framework</div><div class="cde">Full research SOP and indicator architecture for 200+ PAI data points across all GICS sectors — mandatory and additional indicators with parent/extended dependency logic.</div><div class="cme"><div><div class="cmn">200+</div><div class="cml">Indicators</div></div><div><div class="cmn">11</div><div class="cml">GICS Sectors</div></div><div><div class="cmn">50+</div><div class="cml">Team Led</div></div></div><div class="ca">↗</div></div>
+      <div class="pc" onclick="gj(1)"><div class="cn">02</div><div class="ctags"><span class="ct tbd">ICMA</span><span class="ct tbd">NSBN</span><span class="ct tcl">SDGs</span></div><div class="cti">Green, Social & Sustainability Bond Impact Metrics</div><div class="cde">Led kick-off, methodology, SOP, delivery and client handling for 300+ bond impact indicators mapped across all 17 UN SDGs under ICMA and NSBN frameworks.</div><div class="cme"><div><div class="cmn">300+</div><div class="cml">Indicators</div></div><div><div class="cmn">17</div><div class="cml">SDGs</div></div><div><div class="cmn">2</div><div class="cml">Standards</div></div></div><div class="ca">↗</div></div>
+      <div class="pc" onclick="gj(2)"><div class="cn">03</div><div class="ctags"><span class="ct tgo">Governance</span><span class="ct tgo">ESG Ratings</span></div><div class="cti">Corporate Governance KPI Framework</div><div class="cde">Comprehensive governance indicator set covering board structure, executive compensation, ethics, audit integrity, shareholder rights, and ESG oversight integration.</div><div class="cme"><div><div class="cmn">10</div><div class="cml">Pillars</div></div><div><div class="cmn">80+</div><div class="cml">KPIs</div></div></div><div class="ca">↗</div></div>
+      <div class="pc" onclick="gj(3)"><div class="cn">04</div><div class="ctags"><span class="ct tcl">Climate</span><span class="ct tcl">Net Zero</span><span class="ct tcl">CDP</span></div><div class="cti">Climate, Net Zero & Decarbonisation KPI Framework</div><div class="cde">12-module climate KPI architecture covering GHG targets, IPCC pathway alignment, Scope 3 deep-dives, carbon removals, and CDP scoring.</div><div class="cme"><div><div class="cmn">12</div><div class="cml">Modules</div></div><div><div class="cmn">60+</div><div class="cml">KPIs</div></div></div><div class="ca">↗</div></div>
+      <div class="pc" onclick="gj(4)"><div class="cn">05</div><div class="ctags"><span class="ct tbi">Biodiversity</span><span class="ct tbi">TNFD</span><span class="ct tbi">SBTN</span></div><div class="cti">Biodiversity, Nature & Ecosystem KPI Framework</div><div class="cde">Nature-aligned KPI set spanning land use, deforestation, species impact, TNFD LEAP approach, SBTN targets — including advanced metrics MSA, BII, and PDF.</div><div class="cme"><div><div class="cmn">11</div><div class="cml">Pillars</div></div><div><div class="cmn">70+</div><div class="cml">KPIs</div></div></div><div class="ca">↗</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="fws">
+  <div class="fwl">Regulatory expertise</div>
+  <div class="fwp"><span class="fp">SFDR</span><span class="fp">CSRD/ESRS</span><span class="fp">EU Taxonomy</span><span class="fp">NFRD</span><span class="fp">TCFD</span><span class="fp">TNFD</span><span class="fp">ICMA Green Bond</span><span class="fp">NSBN</span><span class="fp">GRI</span><span class="fp">SASB</span><span class="fp">CDP</span><span class="fp">BRSR</span><span class="fp">RSPO</span><span class="fp">SBTN</span><span class="fp">SBTi</span></div>
+</div>
+<div class="csc">
+  <div><div class="cct">Open to Investment-Side ESG Roles</div><div class="ccs">Sustainable Finance · Responsible Investment · Climate Risk Advisory · Mumbai & Remote</div></div>
+  <div class="ccl"><span class="cl clp" onclick="location='mailto:saifkazi555@gmail.com'">saifkazi555@gmail.com</span><span class="cl cls" onclick="open('https://linkedin.com/in/saif-sajjad-kazi')">LinkedIn</span></div>
+</div>
+</div>
+
+<!-- ══ SIM + BISR — WHAT I DO NOW ══ -->
+<div id="page-sim" class="page pp">
+<div class="ph">
+  <div class="bk" onclick="gp('home')">← Back to Portfolio</div>
+  <div class="cwbadge"><div class="cwbdot"></div><div class="cwbt">Current Role — End-to-End Content Lead</div></div>
+  <div class="phtags"><span class="badge bgr">SIM</span><span class="badge bgr">BISR</span><span class="badge bgr">Revenue Screening</span><span class="badge bgr">Business Involvement</span><span class="badge bgr">Index Governance</span></div>
+  <h1 class="phtitle">Sustainable Impact Metrics<br>& <em>Business Involvement Screening</em></h1>
+  <p class="phdesc">I serve as the end-to-end content lead for both SIM and BISR — the frameworks that classify companies by their positive impact revenue and business involvement in sensitive sectors. These screens power MSCI ACWI, ACWI IMI, and hundreds of custom global sustainable equity indices.</p>
+  <div class="psr">
+    <div><span class="psn">13</span><span class="psl">SIM Categories</span></div>
+    <div><span class="psn">40+</span><span class="psl">BISR Screens</span></div>
+    <div><span class="psn">4</span><span class="psl">BISR SME Areas</span></div>
+    <div><span class="psn">ACWI</span><span class="psl">Index Coverage</span></div>
+  </div>
+</div>
+<div class="pb">
+
+  <!-- SIM SECTION -->
+  <div class="psec">
+    <div class="pse">Part 1 — Sustainable Impact Metrics</div>
+    <div class="pst">Full SIM Taxonomy — All 13 Categories</div>
+    <p class="psd" style="margin-bottom:1rem">SIM identifies companies generating revenues from products or services with positive environmental or social impact. Output is expressed as maximum % of revenue, categorised into 1–19.99%, 20–49.99%, and 50–100% ranges.</p>
+    <div class="simt">
+      <div class="simp">
+        <div class="simph"><span class="simtag simenv">Environmental Impact Metrics</span><span style="font-size:12px;color:var(--txmu)">Climate Change + Natural Capital · 6 categories</span></div>
+        <div class="simcg">
+          <div class="simcat"><div class="simctt">⚡ Alternative Energy</div><div class="simsubs"><div class="simsub">Solar (PV, CSP, panels, inverters, trackers)</div><div class="simsub">Wind (onshore, offshore, turbines)</div><div class="simsub">Wave & Tidal (generation, OWCs, absorbers)</div><div class="simsub">Geothermal (flash cycle, binary plants)</div><div class="simsub">Small Hydro (≤25MW / run-of-river)</div><div class="simsub">Waste-to-Energy (MSW, RDF)</div><div class="simsub">Biomass (agricultural feedstock waste)</div><div class="simsub">Biofuel (cellulosic ethanol, bagasse cogen)</div><div class="simsub">Alternative Energy Storage (RE batteries)</div><div class="simsub">Fuel Cells (H₂ power, EPC plants)</div></div></div>
+          <div class="simcat"><div class="simctt">🔋 Energy Efficiency</div><div class="simsubs"><div class="simsub">Zero Emissions Vehicles (EVs, components)</div><div class="simsub">Hybrid Vehicles (PHEV, HEV)</div><div class="simsub">Clean Transport Infrastructure (EV charging, rail)</div><div class="simsub">Superconductors (environmental applications)</div><div class="simsub">Smart Grids (AMI, advanced metering)</div><div class="simsub">Other Battery Storage (sustainable applications)</div><div class="simsub">LED/CFL Lighting</div><div class="simsub">Industrial Automation (energy savings disclosed)</div><div class="simsub">IT Optimization (IaaS, PaaS, GHG software)</div><div class="simsub">Demand Side Management (controls, heat pumps)</div><div class="simsub">Insulation Solutions</div></div></div>
+          <div class="simcat"><div class="simctt">🏗️ Green Building</div><div class="simsubs"><div class="simsub">Green Construction & Consultancy (LEED, BREEAM, IGBC, GRIHA, Green Star etc.)</div><div class="simsub">Green Property Ownership & Management (certified, income-generating)</div></div></div>
+          <div class="simcat"><div class="simctt">🌿 Pollution Prevention</div><div class="simsubs"><div class="simsub">Waste Treatment (recycling, composting, WtE)</div><div class="simsub">Conventional Pollution Control (scrubbers, SCR)</div><div class="simsub">Environmental Remediation (soil, groundwater)</div><div class="simsub">Low Toxicity / VOC Solutions</div><div class="simsub">Recycling Solutions (equipment only)</div></div></div>
+          <div class="simcat"><div class="simctt">💧 Sustainable Water</div><div class="simsubs"><div class="simsub">Smart Metering Devices</div><div class="simsub">Rainwater Harvesting</div><div class="simsub">Desalinization (RO, MED, electrodialysis)</div><div class="simsub">Water Infrastructure & Distribution</div><div class="simsub">Wastewater Treatment</div><div class="simsub">Water Recycling & Services</div><div class="simsub">Drought-Resistant Seeds</div></div></div>
+          <div class="simcat"><div class="simctt">🌾 Sustainable Agriculture</div><div class="simsubs"><div class="simsub">FSC-certified timber (pulp)</div><div class="simsub">MSC/ASC-certified seafood</div><div class="simsub">Certified organic food products</div><div class="simsub">RSPO-aligned sustainable sourcing</div></div></div>
+        </div>
+      </div>
+      <div class="simp">
+        <div class="simph"><span class="simtag simsoc">Social Impact Metrics</span><span style="font-size:12px;color:var(--txmu)">Basic Needs + Empowerment · 7 categories</span></div>
+        <div class="simcg">
+          <div class="simcat"><div class="simctt">🥗 Nutrition</div><div class="simsubs"><div class="simsub">Choices International Tier 1 criteria (2022)</div><div class="simsub">Fruits, vegetables, dairy, proteins, grains</div><div class="simsub">Own-brand retail only</div></div></div>
+          <div class="simcat"><div class="simctt">🧼 Sanitation</div><div class="simsubs"><div class="simsub">Soaps, shampoos, oral care</div><div class="simsub">Sanitary napkins, diapers</div><div class="simsub">Surface cleaners, detergents</div><div class="simsub">Water purifiers, washbasins</div></div></div>
+          <div class="simcat"><div class="simctt">💊 Major Disease Treatment</div><div class="simsubs"><div class="simsub">Top 20 DALY diseases (IHME 2022)</div><div class="simsub">WHO Neglected Tropical Diseases</div><div class="simsub">Orphan drugs (FDA/EMA/Orphanet)</div><div class="simsub">Diagnostic systems for eligible diseases</div></div></div>
+          <div class="simcat"><div class="simctt">🏠 Affordable Real Estate</div><div class="simsubs"><div class="simsub">Disclosed affordable/low-income units</div><div class="simsub">Units sold/leased below market value</div><div class="simsub">SME-leased commercial properties</div></div></div>
+          <div class="simcat"><div class="simctt">📚 Education</div><div class="simsubs"><div class="simsub">Accredited schools & institutions</div><div class="simsub">Professional certifications</div><div class="simsub">K–postgraduate services</div></div></div>
+          <div class="simcat"><div class="simctt">💼 SME Lending</div><div class="simsubs"><div class="simsub">Direct loans to micro & SMEs</div><div class="simsub">Credit guarantees & factoring</div><div class="simsub">Formula: NII × (SME Loans / Total Loans) / Sales</div></div></div>
+          <div class="simcat"><div class="simctt">📡 Connectivity</div><div class="simsubs"><div class="simsub">Telecom infrastructure in LDCs only</div><div class="simsub">ISPs in Least Developed Countries</div><div class="simsub">Transceiver stations, fiber, WiMAX in LDCs</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BISR SECTION -->
+  <div class="psec">
+    <div class="pse">Part 2 — Business Involvement Screening Research</div>
+    <div class="pst">BISR Screens — Full Coverage</div>
+    <p class="psd" style="margin-bottom:0.5rem">BISR identifies and measures company revenue or operational exposure to specific business activities that may be subject to investor exclusion policies or ESG screening — ranging from controversial weapons to faith-based screens. Screens marked <span style="background:var(--g500);color:white;font-size:10px;font-weight:700;padding:2px 7px;border-radius:2px;">SME</span> are areas where I hold Subject Matter Expert status.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:0.75rem 0 1rem;">
+      <span style="font-size:11px;background:var(--g50);border:1px solid var(--g100);color:var(--g600);padding:4px 12px;border-radius:2px;font-weight:500;">Click any screen to expand</span>
+      <span style="font-size:11px;background:var(--g500);color:white;padding:4px 12px;border-radius:2px;font-weight:600;">★ SME = Subject Matter Expert</span>
+    </div>
+    <div class="bisr-grid" id="bisrGrid"></div>
+  </div>
+
+  <!-- REVENUE ESTIMATION -->
+  <div class="psec">
+    <div class="pse">SIM Revenue Methodology</div><div class="pst">4-Step Priority Framework</div>
+    <div class="mg">
+      <div class="mc"><div class="ms">1</div><div class="mct">Disclosed Revenue</div><div class="mcd">Company directly discloses segment or product-level revenue from eligible SIM activities in annual reports, sustainability reports, or regulatory filings.</div></div>
+      <div class="mc"><div class="ms">2</div><div class="mct">Proportional Unit Split</div><div class="mcd">Estimated using proportional unit or product mix — e.g., 60,000 of 700,000 vehicles are EVs → 8.57% of revenue attributed to ZEV category.</div></div>
+      <div class="mc"><div class="ms">3</div><div class="mct">Equal Unit Split</div><div class="mcd">In absence of unit data, equal weight across eligible products — e.g., 5 of 10 vehicle models are EVs → 50% of vehicle sales estimated as ZEV.</div></div>
+      <div class="mc"><div class="ms">4</div><div class="mct">Minimal Estimation (0.01%)</div><div class="mcd">Where revenue can't be estimated but involvement evidence exists, 0.01% is applied as a flag — preserving involvement signal without overstatement.</div></div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ══ PROJECT PAGES ══ -->
+<!-- SFDR PAI -->
+<div id="page-proj-0" class="page pp">
+<div class="ph"><div class="bk" onclick="gp('home')">← Back to Portfolio</div><div class="phtags"><span class="badge bbl">SFDR</span><span class="badge bbl">PAI Indicators</span><span class="badge bgr">EU Regulation</span></div><h1 class="phtitle">SFDR Principal Adverse<br><em>Impact Framework</em></h1><p class="phdesc">Complete research SOP and indicator architecture for 200+ PAI data points across all GICS sectors — mandatory and additional indicators with parent/extended structure and dependency mapping.</p><div class="psr"><div><span class="psn">200+</span><span class="psl">Indicators</span></div><div><span class="psn">11</span><span class="psl">GICS Sectors</span></div><div><span class="psn">50+</span><span class="psl">Team Led</span></div><div><span class="psn">5</span><span class="psl">Client Segments</span></div></div></div>
+<div class="pb">
+  <div class="psec"><div class="pse">My Role</div><div class="pst">Full Project Lifecycle Ownership</div><div class="rp"><div class="rpi"><div class="rpii">🎯</div><div class="rpit">Kick-off & Scoping</div><div class="rpid">Defined project scope, research boundaries, and indicator universe for SFDR PAI compliance across all GICS sectors.</div></div><div class="rpi"><div class="rpii">📐</div><div class="rpit">Methodology Design</div><div class="rpid">Built full indicator architecture — parent/extended structure, dependency logic, mandatory vs additional classification.</div></div><div class="rpi"><div class="rpii">📋</div><div class="rpit">SOP Documentation</div><div class="rpid">Authored standard operating procedures for research collection across all 11 GICS sectors.</div></div><div class="rpi"><div class="rpii">👥</div><div class="rpit">Team & Delivery</div><div class="rpid">Managed 50+ member team for delivery to asset managers, banks, insurance, and pension funds.</div></div><div class="rpi"><div class="rpii">🤝</div><div class="rpit">Client Handling</div><div class="rpid">Direct communication — query resolution, methodology explanation, quality escalation.</div></div></div></div>
+  <div class="psec"><div class="pse">Indicator Distribution</div><div class="pst">Category Breakdown</div><div class="bc"><div><div class="brh"><span class="brn">GHG Emissions & Climate (Scope 1, 2, 3 + Intensity + Fossil Fuel)</span><span class="brc">~60 indicators</span></div><div class="brt"><div class="brf" style="width:92%"></div></div></div><div><div class="brh"><span class="brn">Social, Employee Matters & UNGC Violations</span><span class="brc">~55 indicators</span></div><div class="brt"><div class="brf go" style="width:84%"></div></div></div><div><div class="brh"><span class="brn">Water, Waste & Material Emissions</span><span class="brc">~40 indicators</span></div><div class="brt"><div class="brf" style="width:62%"></div></div></div><div><div class="brh"><span class="brn">Human Rights & Anti-Corruption</span><span class="brc">~25 indicators</span></div><div class="brt"><div class="brf go" style="width:38%"></div></div></div><div><div class="brh"><span class="brn">Biodiversity, Energy Efficiency & Real Estate</span><span class="brc">~20 indicators</span></div><div class="brt"><div class="brf te" style="width:30%"></div></div></div></div></div>
+  <div class="psec"><div class="pse">Indicator Explorer</div><div class="pst">Sample PAI Indicators</div><div class="ew"><div class="eh"><span class="eht">PAI Indicator Reference</span><div class="fr"><button class="fb on" onclick="fP('all',this)">All</button><button class="fb" onclick="fP('Environment',this)">Environment</button><button class="fb" onclick="fP('Social',this)">Social</button><button class="fb" onclick="fP('Mandatory',this)">Mandatory</button></div></div><div style="overflow-x:auto"><table class="it"><thead><tr><th>Pillar</th><th>Theme</th><th>Indicator</th><th>Type</th><th>Unit</th></tr></thead><tbody id="paiBody"></tbody></table></div></div></div>
+</div>
+</div>
+
+<!-- GREEN BONDS -->
+<div id="page-proj-1" class="page pp">
+<div class="ph"><div class="bk" onclick="gp('home')">← Back to Portfolio</div><div class="phtags"><span class="badge bpk">ICMA</span><span class="badge bpk">NSBN</span><span class="badge bgr">17 SDGs</span></div><h1 class="phtitle">Green, Social & Sustainability<br><em>Bond Impact Metrics</em></h1><p class="phdesc">Led full project lifecycle for 300+ bond impact indicators mapped across all 17 UN SDGs under ICMA and NSBN frameworks.</p><div class="psr"><div><span class="psn">300+</span><span class="psl">Indicators</span></div><div><span class="psn">17</span><span class="psl">SDGs Covered</span></div><div><span class="psn">2</span><span class="psl">Standards</span></div><div><span class="psn">5</span><span class="psl">Client Segments</span></div></div></div>
+<div class="pb">
+  <div class="psec"><div class="pse">My Role</div><div class="pst">End-to-End Project Ownership</div><div class="rp"><div class="rpi"><div class="rpii">🚀</div><div class="rpit">Kick-off</div><div class="rpid">Initiated scope covering ICMA Green Bond Principles, Social Bond Standards, and NSBN requirements.</div></div><div class="rpi"><div class="rpii">📐</div><div class="rpit">Methodology</div><div class="rpid">Mapped bond use-of-proceeds categories to SDG impact metrics and output measurement units.</div></div><div class="rpi"><div class="rpii">📋</div><div class="rpit">SOP & Process</div><div class="rpid">Built research SOPs and quality control processes for indicator collection and validation.</div></div><div class="rpi"><div class="rpii">📦</div><div class="rpit">Delivery</div><div class="rpid">Managed end-to-end delivery timelines and quality for institutional investor clients.</div></div><div class="rpi"><div class="rpii">🤝</div><div class="rpit">Client Handling</div><div class="rpid">Direct interface with asset managers, banks, insurance, and pension funds.</div></div></div></div>
+  <div class="psec"><div class="pse">SDG Coverage</div><div class="pst">All 17 UN SDGs</div><div class="sg"><div class="si2"><span class="sinum">1</span><div class="sinm">No Poverty</div></div><div class="si2"><span class="sinum">2</span><div class="sinm">Zero Hunger</div></div><div class="si2"><span class="sinum">3</span><div class="sinm">Good Health</div></div><div class="si2"><span class="sinum">4</span><div class="sinm">Quality Education</div></div><div class="si2"><span class="sinum">5</span><div class="sinm">Gender Equality</div></div><div class="si2"><span class="sinum">6</span><div class="sinm">Clean Water</div></div><div class="si2"><span class="sinum">7</span><div class="sinm">Affordable Energy</div></div><div class="si2"><span class="sinum">8</span><div class="sinm">Decent Work</div></div><div class="si2"><span class="sinum">9</span><div class="sinm">Innovation</div></div><div class="si2"><span class="sinum">10</span><div class="sinm">Reduced Inequalities</div></div><div class="si2"><span class="sinum">11</span><div class="sinm">Sustainable Cities</div></div><div class="si2"><span class="sinum">12</span><div class="sinm">Responsible Consumption</div></div><div class="si2"><span class="sinum">13</span><div class="sinm">Climate Action</div></div><div class="si2"><span class="sinum">14</span><div class="sinm">Life Below Water</div></div><div class="si2"><span class="sinum">15</span><div class="sinm">Life on Land</div></div><div class="si2"><span class="sinum">16</span><div class="sinm">Peace & Justice</div></div><div class="si2"><span class="sinum">17</span><div class="sinm">Partnerships</div></div></div></div>
+  <div class="psec"><div class="pse">Indicator Breakdown</div><div class="pst">By Impact Category</div><div class="bc"><div><div class="brh"><span class="brn">Renewable Energy (Wind, Solar, Hydro, Bio, Geothermal)</span><span class="brc">~80 indicators</span></div><div class="brt"><div class="brf" style="width:95%"></div></div></div><div><div class="brh"><span class="brn">Social Access (Healthcare, Education, Housing, Finance)</span><span class="brc">~70 indicators</span></div><div class="brt"><div class="brf go" style="width:83%"></div></div></div><div><div class="brh"><span class="brn">Pollution Prevention, Waste & Circular Economy</span><span class="brc">~50 indicators</span></div><div class="brt"><div class="brf te" style="width:60%"></div></div></div><div><div class="brh"><span class="brn">Sustainable Water & Wastewater Management</span><span class="brc">~35 indicators</span></div><div class="brt"><div class="brf bl" style="width:42%"></div></div></div><div><div class="brh"><span class="brn">Climate Adaptation, Biodiversity & Land Use</span><span class="brc">~30 indicators</span></div><div class="brt"><div class="brf" style="width:36%"></div></div></div><div><div class="brh"><span class="brn">Socioeconomic Empowerment & Employment</span><span class="brc">~25 indicators</span></div><div class="brt"><div class="brf go" style="width:30%"></div></div></div></div></div>
+</div>
+</div>
+
+<!-- GOVERNANCE -->
+<div id="page-proj-2" class="page pp">
+<div class="ph"><div class="bk" onclick="gp('home')">← Back to Portfolio</div><div class="phtags"><span class="badge bpu">Governance</span><span class="badge bpu">ESG Ratings</span></div><h1 class="phtitle">Corporate Governance<br><em>KPI Framework</em></h1><p class="phdesc">Multi-pillar governance indicator set for ESG ratings research — board structure, executive compensation, ethics, audit integrity, shareholder rights, and ESG governance integration.</p><div class="psr"><div><span class="psn">10</span><span class="psl">Pillars</span></div><div><span class="psn">80+</span><span class="psl">KPIs</span></div></div></div>
+<div class="pb"><div class="psec"><div class="pse">Framework Architecture</div><div class="pst">10-Pillar Governance KPI System — click to expand</div><div class="ga" id="govPillars"></div></div></div>
+</div>
+
+<!-- CLIMATE -->
+<div id="page-proj-3" class="page pp">
+<div class="ph"><div class="bk" onclick="gp('home')">← Back to Portfolio</div><div class="phtags"><span class="badge bgr">Climate</span><span class="badge bgr">Net Zero</span><span class="badge bgr">CDP</span><span class="badge bgr">IPCC</span></div><h1 class="phtitle">Climate, Net Zero &<br><em>Decarbonisation KPI Framework</em></h1><p class="phdesc">12-module climate KPI architecture covering GHG targets, IPCC pathway alignment, Scope 3, carbon removals, CDP scoring, and internal carbon pricing.</p><div class="psr"><div><span class="psn">12</span><span class="psl">Modules</span></div><div><span class="psn">60+</span><span class="psl">KPIs</span></div><div><span class="psn">3</span><span class="psl">IPCC Scenarios</span></div></div></div>
+<div class="pb"><div class="psec"><div class="pse">12-Module Architecture</div><div class="pst">Full Climate KPI System</div><div class="mg"><div class="mc"><div class="ms">01</div><div class="mct">GHG Emissions Baseline</div><div class="mcd">Scope 1, 2, 3 absolute emissions, intensity metrics, all 15 Scope 3 categories.</div></div><div class="mc"><div class="ms">02</div><div class="mct">Net Zero Targets</div><div class="mcd">Target year, interim milestones, SBTi validation, base year alignment.</div></div><div class="mc"><div class="ms">03</div><div class="mct">Decarbonisation Performance</div><div class="mcd">% reduction vs base year, YoY trend, required vs actual gap.</div></div><div class="mc"><div class="ms">04</div><div class="mct">Energy Consumption & Mix</div><div class="mcd">Total energy, renewable %, on-site generation, PPAs, RECs, intensity.</div></div><div class="mc"><div class="ms">05</div><div class="mct">Renewable Energy Transition</div><div class="mcd">RE100 membership, % electricity from renewables, long-term PPA commitments.</div></div><div class="mc"><div class="ms">06</div><div class="mct">Carbon Reduction Initiatives</div><div class="mcd">Operational efficiency, electrification, fuel switching, supplier SBT engagement.</div></div><div class="mc"><div class="ms">07</div><div class="mct">Scope 3 Deep-Dive</div><div class="mcd">% categories disclosed, estimated vs actual, customer engagement KPIs.</div></div><div class="mc"><div class="ms">08</div><div class="mct">Carbon Removals & Offsets</div><div class="mcd">Offset volume, type (nature-based vs DAC/CCS), verification, offset dependency ratio.</div></div><div class="mc"><div class="ms">09</div><div class="mct">IPCC & Climate Scenarios</div><div class="mcd">1.5°C / 2°C / 3°C analysis, transition risk ($), physical risk ($), internal carbon price.</div></div><div class="mc"><div class="ms">10</div><div class="mct">Water–Climate Nexus</div><div class="mcd">Water consumption, stress exposure %, CDP Water cross-linkage.</div></div><div class="mc"><div class="ms">11</div><div class="mct">CDP Scoring Dimensions</div><div class="mcd">Disclosure completeness, RE adoption, value chain engagement, A-list criteria.</div></div><div class="mc"><div class="ms">12</div><div class="mct">Analyst Derived Metrics</div><div class="mcd">Total footprint, IPCC rate vs company rate, Scope 3 contribution %, offset reliance ratio.</div></div></div></div></div>
+</div>
+
+<!-- BIODIVERSITY -->
+<div id="page-proj-4" class="page pp">
+<div class="ph"><div class="bk" onclick="gp('home')">← Back to Portfolio</div><div class="phtags"><span class="badge bte">Biodiversity</span><span class="badge bte">TNFD</span><span class="badge bte">SBTN</span></div><h1 class="phtitle">Biodiversity, Nature &<br><em>Ecosystem KPI Framework</em></h1><p class="phdesc">Nature-aligned KPI architecture spanning land use, deforestation, TNFD LEAP, SBTN targets — including advanced metrics MSA, BII, PDF.</p><div class="psr"><div><span class="psn">11</span><span class="psl">Pillars</span></div><div><span class="psn">70+</span><span class="psl">KPIs</span></div><div><span class="psn">3</span><span class="psl">Advanced Metrics</span></div></div></div>
+<div class="pb"><div class="psec"><div class="pse">Framework Architecture</div><div class="pst">11-Pillar Biodiversity System</div><div class="mg"><div class="mc"><div class="ms">01</div><div class="mct">Land Use & Ecosystem Impact</div><div class="mcd">Total land disturbed/restored, operations in KBAs, HCV zones, habitat fragmentation.</div></div><div class="mc"><div class="ms">02</div><div class="mct">Deforestation & Forest Risk</div><div class="mcd">Forest-risk commodities (palm oil, soy, cattle, timber), deforestation-free commitments.</div></div><div class="mc"><div class="ms">03</div><div class="mct">Species Impact</div><div class="mcd">IUCN Red List species, threatened count, biodiversity impact assessments.</div></div><div class="mc"><div class="ms">04</div><div class="mct">Water & Ecosystem Linkages</div><div class="mcd">Water withdrawal, discharge quality, impacts on wetlands, rivers, marine ecosystems.</div></div><div class="mc"><div class="ms">05</div><div class="mct">Pollution & Ecosystem Damage</div><div class="mcd">Hazardous waste, chemical discharge, nutrient pollution, microplastics.</div></div><div class="mc"><div class="ms">06</div><div class="mct">Biodiversity Footprint (Advanced)</div><div class="mcd">Mean Species Abundance (MSA), Biodiversity Intactness Index (BII), Potentially Disappeared Fraction (PDF).</div></div><div class="mc"><div class="ms">07</div><div class="mct">Restoration & Conservation</div><div class="mcd">Area restored (ha), Net Positive Impact targets, nature-based solutions.</div></div><div class="mc"><div class="ms">08</div><div class="mct">Supply Chain Biodiversity Risk</div><div class="mcd">% suppliers in high-risk areas, FSC/RSPO certified sourcing, traceability.</div></div><div class="mc"><div class="ms">09</div><div class="mct">TNFD-Aligned Metrics</div><div class="mcd">LEAP approach, location-specific risk mapping, ecosystem service dependencies.</div></div><div class="mc"><div class="ms">10</div><div class="mct">CDP Biodiversity / Forests</div><div class="mcd">Forest-risk disclosure, deforestation-free supply chain %, third-party verification.</div></div><div class="mc"><div class="ms">11</div><div class="mct">SBTN Nature Targets</div><div class="mcd">Science-Based Targets for Nature — land, freshwater, oceans — no net loss pathways.</div></div></div></div></div>
+</div>
+
+<script>
+function gp(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-'+id).classList.add('active');scrollTo(0,0);}
+function gj(n){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-proj-'+n).classList.add('active');scrollTo(0,0);if(n===2)rGov();}
+
+// SIM PREVIEW ON HOME
+const simCats=[
+  {icon:'⚡',name:'Alternative Energy',type:'Environmental'},
+  {icon:'🔋',name:'Energy Efficiency',type:'Environmental'},
+  {icon:'🏗️',name:'Green Building',type:'Environmental'},
+  {icon:'🌿',name:'Pollution Prevention',type:'Environmental'},
+  {icon:'💧',name:'Sustainable Water',type:'Environmental'},
+  {icon:'🌾',name:'Sustainable Agriculture',type:'Environmental'},
+  {icon:'🥗',name:'Nutrition',type:'Social'},
+  {icon:'🧼',name:'Sanitation',type:'Social'},
+  {icon:'💊',name:'Major Disease Treatment',type:'Social'},
+  {icon:'🏠',name:'Affordable Real Estate',type:'Social'},
+  {icon:'📚',name:'Education',type:'Social'},
+  {icon:'💼',name:'SME Lending',type:'Social'},
+  {icon:'📡',name:'Connectivity',type:'Social'},
+];
+document.getElementById('simPreviewGrid').innerHTML=simCats.map(c=>`<div class="sp-cat" onclick="gp('sim')"><div class="sp-icon">${c.icon}</div><div class="sp-name">${c.name}</div><div class="sp-type">${c.type}</div></div>`).join('');
+
+// BISR DATA
+const bisr=[
+  {sme:true,icon:'🍼',title:'Breast Milk Substitutes',desc:'Screens companies involved in the manufacture and sale of breast milk substitutes (BMS), including infant formula, follow-on formula, and growing-up milk. Based on the International Code of Marketing of Breast-milk Substitutes (WHO/UNICEF).',items:['Infant formula (0–6 months)','"Follow-on" or "follow-up" formula (6–12 months)','Growing-up milk / toddler formula','BMS products marketed for children up to 36 months','Products that substitute breastfeeding for infants'],excl:['Specialist medical formula for clinical conditions','Products not positioned as BMS replacements']},
+  {sme:true,icon:'🌴',title:'Palm Oil',desc:'Identifies companies involved in the production, processing, and refining of palm oil and palm kernel oil. Palm oil is linked to deforestation, biodiversity loss, and human rights concerns, particularly in tropical regions.',items:['Crude palm oil (CPO) production','Palm kernel oil (PKO) production','Palm oil refining and processing','Oleochemicals derived from palm oil','Palm oil plantation ownership and management'],excl:['RSPO-certified sustainable palm oil (context-dependent)','Downstream products using palm as minor ingredient']},
+  {sme:true,icon:'☢️',title:'Nuclear Power',desc:'Screens companies involved in nuclear power generation, uranium mining, and the manufacture of nuclear reactor equipment. Relevant for ESG strategies that exclude nuclear on environmental or safety grounds.',items:['Nuclear power generation','Uranium mining and enrichment','Nuclear reactor design and construction','Nuclear fuel manufacturing and processing','Nuclear waste storage and decommissioning services'],excl:['Companies with minor or non-material exposure below revenue thresholds','Medical applications of nuclear technology']},
+  {sme:true,icon:'🧪',title:'Biocides',desc:'Identifies companies producing active biocidal substances or products used to control harmful organisms by chemical or biological means — including pesticides, disinfectants, and preservatives — subject to regulatory classification under the EU Biocidal Products Regulation (BPR) and similar frameworks.',items:['Active biocidal substance manufacturing','Biocidal product formulation and sale','Pesticides and herbicides for agricultural use','Industrial disinfectants and preservatives','Rodenticides and insecticides'],excl:['Pharmaceutical-grade antimicrobials regulated as medicines','Biocides used exclusively in controlled laboratory settings']},
+  {sme:false,icon:'⚔️',title:'Controversial Weapons',desc:'Screens companies involved in the manufacture or sale of weapons considered controversial under international law — including cluster munitions, anti-personnel mines, biological weapons, chemical weapons, and nuclear weapons.',items:['Cluster munitions','Anti-personnel landmines','Biological & chemical weapons','Nuclear weapons (warheads, delivery systems)','Blinding laser weapons, non-detectable fragments']},
+  {sme:false,icon:'🔫',title:'Conventional Weapons',desc:'Identifies companies with revenue from the manufacture, sale, and servicing of conventional firearms, ammunition, and military equipment for civilian or military markets.',items:['Firearms and small arms manufacturing','Ammunition production','Military equipment and vehicle manufacture','Defence electronics and guidance systems','Arms exports']},
+  {sme:false,icon:'🚬',title:'Tobacco',desc:'Screens companies involved across the tobacco value chain — from cultivation and manufacturing to retail and distribution of tobacco products.',items:['Tobacco leaf growing and processing','Cigarette, cigar, pipe tobacco manufacturing','Smokeless tobacco products','E-cigarettes and vaping (context-dependent)','Tobacco retail and distribution']},
+  {sme:false,icon:'🎲',title:'Gambling',desc:'Identifies companies deriving revenue from gaming, casinos, lotteries, online gambling, and related equipment supply.',items:['Casino ownership and operation','Online gambling platforms','Lottery management','Sports betting','Slot machines and gaming equipment manufacturing']},
+  {sme:false,icon:'🍺',title:'Alcohol',desc:'Screens companies across the alcohol production and distribution value chain.',items:['Beer, wine, spirits manufacturing','Alcohol distilling and brewing','Alcohol wholesale and distribution','Alcohol retail (above threshold)','Alcohol ingredients and raw material supply']},
+  {sme:false,icon:'🌡️',title:'Thermal Coal',desc:'Identifies companies involved in thermal coal extraction, processing, and coal-fired power generation — key screen for climate-aligned portfolios and Paris Agreement strategies.',items:['Thermal coal mining','Coal washing and processing','Coal-fired power generation','Coal logistics and transportation','Coal equipment and infrastructure']},
+  {sme:false,icon:'🛢️',title:'Oil & Gas',desc:'Screens companies across the oil and gas value chain — exploration, production, refining, and distribution — relevant for fossil fuel exclusion and transition risk assessment.',items:['Oil & gas exploration and production','Offshore drilling','Oil refining and petrochemicals','Natural gas extraction and processing','Pipeline infrastructure']},
+  {sme:false,icon:'💣',title:'Defence & Military Contracting',desc:'Identifies companies deriving significant revenue from military and defence contracts, defence systems, and national security technologies.',items:['Defence systems manufacturing','Military aircraft and naval vessels','Defence electronics and cybersecurity','National security surveillance technologies','Government defence contracting']},
+  {sme:false,icon:'✝️',title:'Catholic Faith Screens',desc:'Screens companies based on activities inconsistent with Catholic social teaching — including abortion, contraception, adult entertainment, and certain weapons.',items:['Abortion services and abortifacients','Contraceptives','Adult entertainment','Human embryonic stem cell research','Euthanasia services']},
+  {sme:false,icon:'☪️',title:'Islamic Faith Screens (Shariah)',desc:'Screens companies for compliance with Shariah principles — excluding interest-based finance, alcohol, pork, gambling, conventional insurance, and certain weapons.',items:['Interest-based financial services (Riba)','Alcohol production and distribution','Pork and pork-related products','Gambling and entertainment','Conventional insurance (as primary business)']},
+  {sme:false,icon:'🌊',title:'Arctic Drilling',desc:'Identifies companies involved in oil and gas exploration and extraction in Arctic regions, where environmental sensitivity and reputational risk are elevated.',items:['Arctic oil & gas exploration','Arctic offshore drilling operations','Arctic pipeline infrastructure','Arctic LNG facilities']},
+  {sme:false,icon:'🏭',title:'Tar Sands / Oil Sands',desc:'Screens companies deriving revenue from the extraction, processing, and upgrading of oil sands (bitumen), which have significantly higher carbon intensity than conventional oil.',items:['Oil sands extraction and mining','Bitumen upgrading and processing','Oil sands pipeline infrastructure','In-situ steam-assisted gravity drainage (SAGD)']},
+  {sme:false,icon:'🐾',title:'Animal Testing',desc:'Identifies companies conducting or contracting animal testing for cosmetic, pharmaceutical, or industrial purposes beyond what is required by law.',items:['Cosmetic animal testing','Industrial chemical animal testing','Non-required pharmaceutical animal testing']},
+  {sme:false,icon:'🌽',title:'Genetically Modified Organisms (GMO)',desc:'Screens companies involved in the development, production, and commercialisation of genetically modified seeds, crops, and organisms.',items:['GM seed development and licensing','GM crop production','GM food processing and commercialisation','Regulatory affairs for GM product approval']},
+  {sme:false,icon:'💊',title:'Opioids',desc:'Identifies companies involved in the manufacture, marketing, or distribution of opioid-based pharmaceutical products with heightened controversy risk.',items:['Prescription opioid manufacturing','Opioid active ingredient supply','Opioid marketing and sales','Opioid distribution and wholesale']},
+  {sme:false,icon:'🥩',title:'Fur & Exotic Animal Products',desc:'Screens companies involved in the production and sale of fur, exotic animal skins, and products derived from endangered or controversially-sourced species.',items:['Fur farming and processing','Exotic leather sourcing','Endangered species product trade','Trophy hunting and exotic animal trade']},
+];
+
+const bisrGrid=document.getElementById('bisrGrid');
+bisrGrid.innerHTML=bisr.map((b,i)=>`
+  <div class="bisr-card${b.sme?' sme':''}" id="bc${i}">
+    <div class="bisr-head" onclick="tB(${i})">
+      <div class="bisr-hl">
+        <span class="bisr-icon">${b.icon}</span>
+        <div>
+          <div class="bisr-title">${b.title}</div>
+          ${b.sme?'<span class="bisr-sme-badge">★ SME</span>':''}
+        </div>
+      </div>
+      <span class="bisr-chevron">▶</span>
+    </div>
+    <div class="bisr-body">
+      <p class="bisr-desc">${b.desc}</p>
+      <div class="bisr-items">${b.items.map(it=>`<div class="bisr-item">${it}</div>`).join('')}</div>
+      ${b.excl?`<div class="bisr-excl-label">Key exclusions / nuances</div><div class="bisr-items">${b.excl.map(e=>`<div class="bisr-item excl">${e}</div>`).join('')}</div>`:''}
+    </div>
+  </div>`).join('');
+
+function tB(i){document.getElementById('bc'+i).classList.toggle('open');}
+
+// PAI DATA
+const pai=[
+  {c:'Environment',th:'GHG Emissions',n:'Total Scope 1 GHG Emissions',t:'Mandatory',u:'tCO2e'},
+  {c:'Environment',th:'GHG Emissions',n:'Total Scope 2 (Location & Market Based)',t:'Mandatory',u:'tCO2e'},
+  {c:'Environment',th:'GHG Emissions',n:'Total Scope 3 — all 15 categories',t:'Mandatory',u:'tCO2e'},
+  {c:'Environment',th:'GHG Emissions',n:'Carbon Footprint per EUR million EVIC',t:'Mandatory',u:'tCO2e/€M'},
+  {c:'Environment',th:'GHG Emissions',n:'GHG Intensity per EUR million revenue',t:'Mandatory',u:'Ratio'},
+  {c:'Environment',th:'GHG Emissions',n:'Fossil fuel sector involvement & revenue',t:'Mandatory',u:'Yes/No+€M'},
+  {c:'Environment',th:'Energy',n:'Non-renewable energy consumption (%)',t:'Mandatory',u:'%'},
+  {c:'Environment',th:'Energy',n:'Energy consumption intensity (high-impact sectors)',t:'Mandatory',u:'GWh/€M'},
+  {c:'Environment',th:'Energy',n:'Renewable vs non-renewable energy breakdown',t:'Additional',u:'KWh'},
+  {c:'Environment',th:'Water',n:'Total emissions to water (phosphates, nitrates, pesticides)',t:'Mandatory',u:'tonnes'},
+  {c:'Environment',th:'Waste',n:'Total hazardous waste (15 sub-categories)',t:'Mandatory',u:'tonnes'},
+  {c:'Environment',th:'Biodiversity',n:'Operations in biodiversity-sensitive areas',t:'Mandatory',u:'Yes/No'},
+  {c:'Environment',th:'Emissions',n:'Inorganic pollutants (soda ash, titanium dioxide)',t:'Additional',u:'tonnes'},
+  {c:'Environment',th:'Emissions',n:'Air pollutants (SOx, NOx, NMVOC, PM2.5, NH3)',t:'Additional',u:'tonnes'},
+  {c:'Environment',th:'Emissions',n:'Ozone depletion substances (CFCs, HCFCs, HFCs)',t:'Additional',u:'tonnes'},
+  {c:'Environment',th:'Emissions',n:'Carbon emissions reduction — Paris-aligned',t:'Additional',u:'Yes/No'},
+  {c:'Environment',th:'Water & Waste',n:'Water consumption & reclamation intensity',t:'Additional',u:'m³/€M'},
+  {c:'Environment',th:'Water & Waste',n:'Non-recycled waste ratio',t:'Additional',u:'tonnes'},
+  {c:'Environment',th:'Water & Waste',n:'Deforestation policy',t:'Additional',u:'Yes/No'},
+  {c:'Environment',th:'Real Estate',n:'Energy-efficient real estate asset share',t:'Mandatory',u:'%'},
+  {c:'Social',th:'UNGC & OECD',n:'UNGC Human Rights violations + corrective plan',t:'Mandatory',u:'Yes/No'},
+  {c:'Social',th:'UNGC & OECD',n:'UNGC Labour Standards violations',t:'Mandatory',u:'Yes/No'},
+  {c:'Social',th:'UNGC & OECD',n:'UNGC Environment & Anti-corruption violations',t:'Mandatory',u:'Yes/No'},
+  {c:'Social',th:'UNGC & OECD',n:'OECD Guidelines violations',t:'Mandatory',u:'Yes/No'},
+  {c:'Social',th:'Gender',n:'Unadjusted gender pay gap (%)',t:'Mandatory',u:'%'},
+  {c:'Social',th:'Gender',n:'Board gender diversity — female ratio',t:'Mandatory',u:'%'},
+  {c:'Social',th:'Weapons',n:'Controversial weapons involvement + revenue',t:'Mandatory',u:'Yes/No+€M'},
+  {c:'Social',th:'Workplace',n:'Accident frequency rate per million hours',t:'Additional',u:'rate'},
+  {c:'Social',th:'Workplace',n:'Workdays lost to injury, illness, fatalities',t:'Additional',u:'days'},
+  {c:'Social',th:'Workplace',n:'Supplier code of conduct (child/forced labour)',t:'Additional',u:'Yes/No'},
+  {c:'Social',th:'Governance',n:'Whistleblower protection policy',t:'Additional',u:'Yes/No'},
+  {c:'Social',th:'Governance',n:'Excessive CEO pay ratio',t:'Additional',u:'ratio'},
+  {c:'Social',th:'Human Rights',n:'Operations at significant risk of child labour',t:'Additional',u:'Yes/No'},
+  {c:'Social',th:'Human Rights',n:'Forced/compulsory labour risk in operations',t:'Additional',u:'Yes/No'},
+  {c:'Social',th:'Anti-Corruption',n:'Anti-corruption & anti-bribery policy (UNGC)',t:'Additional',u:'Yes/No'},
+  {c:'Social',th:'Anti-Corruption',n:'Convictions & fines for anti-corruption violations',t:'Additional',u:'#+€'},
+];
+let pf='all';
+function fP(f,btn){pf=f;document.querySelectorAll('#page-proj-0 .fb').forEach(b=>b.classList.remove('on'));btn.classList.add('on');rPAI();}
+function rPAI(){let r=pai;if(pf==='Environment')r=pai.filter(x=>x.c==='Environment');if(pf==='Social')r=pai.filter(x=>x.c==='Social');if(pf==='Mandatory')r=pai.filter(x=>x.t==='Mandatory');document.getElementById('paiBody').innerHTML=r.map(x=>`<tr><td><span class="${x.c==='Environment'?'bsg':'bsa'}">${x.c}</span></td><td style="color:var(--txmu);font-size:11px">${x.th}</td><td>${x.n}</td><td><span class="${x.t==='Mandatory'?'bsm':'bsad'}">${x.t}</span></td><td style="color:var(--txmu);font-size:11px">${x.u}</td></tr>`).join('');}
+rPAI();
+
+// GOV
+const gov=[
+  {i:'🧑‍💼',t:'Board Structure & Composition',c:'12 KPIs',k:['Board Independence (%)','Separation of CEO & Chair (Y/N)','Board Size (total directors)','Executive vs Non-Executive Ratio','Independent Director Tenure (avg years)','Board Gender Diversity (%)','Board Ethnic Diversity','Board Skills Matrix (Finance, ESG, Risk, Tech)','Overboarding (% on >3 boards)','Attendance Rate at Board Meetings (%)','Director Election Frequency','Lead Independent Director Presence']},
+  {i:'🏢',t:'Board Committees',c:'10 KPIs',k:['Audit Committee Fully Independent (Y/N)','Financial Expert on Audit Committee (Y/N)','Nomination/Governance Committee Independence (%)','Remuneration Committee Independence (%)','ESG-Linked Pay (Y/N)','Say-on-Pay Voting Results (%)','ESG/Sustainability Committee Exists (Y/N)','Board vs Management-Level ESG Committee','ESG Expertise on Committee','Cross-Membership Risk Assessment']},
+  {i:'💰',t:'Executive Compensation',c:'9 KPIs',k:['CEO Total Compensation (absolute + YoY)','CEO Pay Ratio (vs median employee)','Variable vs Fixed Compensation (%)','Short-term vs Long-term Incentives','ESG-Linked Incentives (% of variable pay)','Carbon Reduction KPIs in Pay','Diversity Target KPIs in Pay','Clawback Provisions (Y/N)','Say-on-Pay Approval (%)']},
+  {i:'📜',t:'Corporate Governance Policies',c:'10 KPIs',k:['Code of Conduct / Ethics Policy','Anti-Bribery & Anti-Corruption Policy','Whistleblower Policy','Conflict of Interest Policy','Insider Trading Policy','Data Privacy & Cybersecurity Policy','Human Rights Policy','Supplier Code of Conduct','Policy Enforcement Mechanisms','Training Coverage (%)']},
+  {i:'⚖️',t:'Business Ethics & Controversies',c:'7 KPIs',k:['Number of Corruption Incidents','Fines & Penalties ($)','Regulatory Investigations (Y/N)','Litigation Cases (#)','ESG Controversies Score','Whistleblower Cases Reported & Resolved','Anonymous Reporting (Y/N)']},
+  {i:'🧾',t:'Audit & Financial Integrity',c:'6 KPIs',k:['External Auditor Name & Tenure (years)','Audit Fees vs Non-Audit Fees Ratio','Financial Restatements (Y/N, count)','Internal Audit Function (Y/N)','Material Weaknesses Disclosed','Accounting Controversies']},
+  {i:'🧠',t:'Risk Management & Internal Controls',c:'6 KPIs',k:['ERM Framework Exists (Y/N)','ESG Risks Integrated (Y/N)','TCFD-Aligned Climate Risk Assessment','Internal Control Effectiveness','Cybersecurity Breach Incidents','Climate Scenario Analysis Conducted']},
+  {i:'📢',t:'Shareholder Rights & Engagement',c:'7 KPIs',k:['One Share-One Vote (Y/N)','Dual-Class Shares (Y/N)','Proxy Access (Y/N)','Shareholder Proposal Rights','AGM Participation (%)','Institutional Ownership (%)','Activist Investor Presence']},
+  {i:'🔍',t:'Transparency & Disclosure',c:'8 KPIs',k:['ESG Report Published (Y/N)','GRI Reporting (Y/N)','SASB Reporting (Y/N)','TCFD Reporting (Y/N)','CSRD/ESRS Reporting (Y/N)','Timeliness of Disclosures','Third-Party Assurance (Y/N)','Integrated Reporting (Y/N)']},
+  {i:'🌍',t:'ESG Governance Integration',c:'6 KPIs',k:['ESG Oversight at Board Level (Y/N)','ESG Embedded in Corporate Strategy (Y/N)','ESG KPIs Linked to Business Decisions','Chief Sustainability Officer (CSO) Present','ESG Training for Board (Y/N)','ESG Risk in Capital Allocation']},
+];
+let gr=false;
+function rGov(){if(gr)return;gr=true;document.getElementById('govPillars').innerHTML=gov.map((p,i)=>`<div class="gi" id="gp${i}"><div class="gih" onclick="tG(${i})"><div class="gihl"><span style="font-size:16px">${p.i}</span><div><div class="git">${p.t}</div><div class="gic">${p.c}</div></div></div><span class="giv">▶</span></div><div class="gib"><div class="kl">${p.k.map(k=>`<div class="ki">${k}</div>`).join('')}</div></div></div>`).join('');}
+function tG(i){document.getElementById('gp'+i).classList.toggle('open');}
+</script>
+</body>
+</html>
